@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    font-family: 'Manrope', system-ui, sans-serif;
+    color: #2d3435;
+    background-color: #f9f9f9;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply min-h-screen bg-surface text-on-surface antialiased;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Noto Serif', Georgia, serif;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #5f5e5e;
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background-color: #f5ce53;
+    color: #584500;
+  }
+
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    font-variation-settings: 'opsz' 24, 'wght' 300, 'FILL' 0, 'GRAD' 0;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-primary text-on-primary font-sans text-label-md uppercase px-8 py-4 transition-colors duration-300 hover:bg-primary-dim disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-transparent text-on-surface font-sans text-label-md uppercase px-8 py-4 border border-outline-variant/40 transition-colors duration-300 hover:border-primary;
+  }
+
+  .btn-tertiary {
+    @apply inline-flex items-center justify-center gap-2 bg-tertiary-container text-on-tertiary-container font-sans text-label-md uppercase px-8 py-4 transition-colors duration-300 hover:brightness-95;
+  }
+
+  .input-underline {
+    @apply w-full bg-transparent border-0 border-b border-outline-variant/40 px-0 py-3 text-on-surface placeholder-on-surface-variant/60 focus:border-primary focus:ring-0 focus:outline-none;
+  }
+
+  .label-overline {
+    @apply font-sans text-label-md uppercase text-on-surface-variant;
+  }
+
+  .surface-card {
+    @apply bg-surface-container-lowest;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
